@@ -1,0 +1,241 @@
+.dashboard {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d1a0d 100%);
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.app-title {
+  font-size: 4rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #26a65b 0%, #ffd700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  letter-spacing: 4px;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  color: #888;
+  font-weight: 500;
+}
+
+.sharp-score {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+.score-display,
+.streak-display {
+  text-align: center;
+  background: rgba(45, 90, 45, 0.2);
+  border: 1px solid #2d5a2d;
+  border-radius: 16px;
+  padding: 2rem 3rem;
+  backdrop-filter: blur(10px);
+}
+
+.score-number,
+.streak-number {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #26a65b;
+  display: block;
+}
+
+.score-label,
+.streak-label {
+  font-size: 1rem;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.5rem;
+}
+
+.exercises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.exercise-card {
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.exercise-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #26a65b, transparent);
+}
+
+.exercise-card.speed::before {
+  background: linear-gradient(90deg, transparent, #26a65b, transparent);
+}
+
+.exercise-card.hunt::before {
+  background: linear-gradient(90deg, transparent, #ffd700, transparent);
+}
+
+.exercise-card.armor::before {
+  background: linear-gradient(90deg, transparent, #cc2936, transparent);
+}
+
+.exercise-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(38, 166, 91, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.exercise-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.exercise-header p {
+  color: #aaa;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.exercise-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #26a65b;
+  margin-top: 0.25rem;
+}
+
+.train-button {
+  width: 100%;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #26a65b 0%, #2d5a2d 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+}
+
+.train-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(38, 166, 91, 0.4);
+  color: white;
+  text-decoration: none;
+}
+
+.achievements-section {
+  text-align: center;
+}
+
+.achievements-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #ffd700;
+}
+
+.achievements-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.achievement-badge {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #1a1a1a;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.no-achievements {
+  color: #888;
+  font-style: italic;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 1rem;
+  }
+
+  .app-title {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+  }
+
+  .sharp-score {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .score-display,
+  .streak-display {
+    padding: 1.5rem 2rem;
+  }
+
+  .exercises-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .exercise-stats {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .achievements-list {
+    flex-direction: column;
+    align-items: center;
+  }
+}
